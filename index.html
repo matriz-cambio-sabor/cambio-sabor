@@ -50,8 +50,10 @@
 <body>
 <header>
   <h1>Consulta de cambio de sabor</h1>
-  <p>Matriz PE-PUC-CDS-MFA-CC-LS-L-012 · Ed. 24.1 · 14/08/2026</p>
+  <p id="docinfo"></p>
 </header>
+<div id="errores" style="display:none;margin:12px auto;max-width:720px;padding:12px 14px;border-radius:10px;background:#fde8e8;color:#8a1111;border:1px solid #f5b5b5;font-size:14px"></div>
+
 <main>
   <div class="card">
     <div class="field">
@@ -91,93 +93,52 @@
   Herramienta de consulta basada en la copia controlada publicada en planta. Ante casos no contemplados, el Jefe de Aseguramiento de la Calidad decide el tratamiento. Verificar siempre contra el documento oficial vigente.
 </footer>
 
+<script>window.addEventListener("error",function(ev){var e=document.getElementById("errores");e.innerHTML="<b>Hay un error de escritura en datos.js</b> (línea "+(ev.lineno||"?")+"). Revisa comillas, comas y llaves cerca de esa línea.";e.style.display="block";});</script>
+<script src="datos.js"></script>
 <script>
-// Grupos de la matriz (orden de columnas A)
-const GROUPS = {
-  iko:'Inca Kola Original', ikma:'Inca Kola Reformulada', ccma:'Coca-Cola Reformulada', cco:'Coca-Cola Sabor Original',
-  sa:'Productos libres de azúcar', pung:'Productos pungentes', turb:'No pungentes con apariencia turbia',
-  transp:'No pungentes con apariencia transparente', asg:'Aguas sin gas', acg:'Aguas con gas', acgs:'Aguas con gas saborizadas',
-  ftp:'Frugos Fresh Tropical Punch', pcm:'Powerade Citrus Maracuyá', ener:'Producto carbonatado energizante',
-  ncv:'No carbonatados (Powerade, Frugos Fresh, San Luis saborizada)', jar:'Jarabe post-mix reformulado', msl:'Micro sensible (MMI)'
-};
-const COLS = ['iko','ikma','ccma','cco','sa','pung','turb','transp','asg','acg','acgs','ftp','pcm','ener','ncv','jar','msl'];
-const M = {
- iko:   'NA AT 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
- ikma:  'AT NA 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
- ccma:  '3P AT NA AT 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P AT 5P',
- cco:   'AT AT AT NA 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P AT 5P',
- jar:   'AT AT AT NA 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P NA 5P',
- sa:    '3P 3P 3P 3P 3P AT 3P 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
- pung:  '5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP',
- turb:  '3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
- transp:'3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
- ftp:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P NA 5P 5PF 5P 5P 5P',
- pcm:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P NA 5PF 5P 5P 5P',
- ener:  '5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PF 5PP 5PP 5PP',
- asg:   'AT AT AT AT AT AT AT AT AT AT AT 5P 5P 5PF 5P AT 5P',
- acg:   'AT AT AT AT AT AT AT AT AT NA AT AT AT 5PF AT AT 5P',
- acgs:  '3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
- ncv:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5PF 5P 3P 5P',
- msl:   '3P 3P 3P 3P 3P AT 3P 3P 5P 5P 5P 5P 5P 5PF 5P 3P 5P'
-};
-// Productos individuales: g = grupo de la matriz, s = sabor (para la regla sin azúcar → jarabeado), az = contiene azúcar
-const P = [
-  {id:'iko', n:'Inca Kola Original', g:'iko', s:'ik', az:true},
-  {id:'ikma',n:'Inca Kola Reformulada (menos azúcar)', g:'ikma', s:'ik', az:true},
-  {id:'ccma',n:'Coca-Cola Reformulada (menos azúcar)', g:'ccma', s:'cc', az:true},
-  {id:'cco', n:'Coca-Cola Sabor Original', g:'cco', s:'cc', az:true},
-  {id:'iksa',n:'Inca Kola Sin Azúcar', g:'sa', s:'ik'},
-  {id:'ccsa',n:'Coca-Cola Sin Azúcar', g:'sa', s:'cc'},
-  {id:'spsa',n:'SP Sin Azúcar', g:'sa', s:'sp'},
-  {id:'crush',n:'Crush Naranja', g:'sa', s:'crush'},
-  {id:'fki', n:'Fanta Kola Inglesa', g:'pung', az:true},
-  {id:'fmv', n:'Fanta Manzana Verde', g:'pung', az:true},
-  {id:'fuva',n:'Fanta Uva', g:'pung', az:true},
-  {id:'fna', n:'Fanta Naranja', g:'turb', s:'fanta', az:true},
-  {id:'sch', n:'Schweppes Citrus', g:'transp', lab:'Carbonatadas sin azúcar'},
-  {id:'gin', n:'Schweppes Ginger', g:'transp', az:true},
-  {id:'slsg',n:'San Luis sin gas', g:'asg'},
-  {id:'slcg',n:'San Luis con gas', g:'acg'},
-  {id:'slman',n:'San Luis Manzana', g:'acgs'},
-  {id:'slmar',n:'San Luis Maracuyá', g:'acgs'},
-  {id:'ftp', n:'Frugos Fresh Tropical Punch', g:'ftp', az:true, punch:true},
-  {id:'pcm', n:'Powerade Citrus Maracuyá', g:'pcm', az:true},
-  {id:'pmf', n:'Powerade Multifrutas', g:'ncv', az:true},
-  {id:'plim',n:'Powerade Limón', g:'ncv', az:true},
-  {id:'puv', n:'Powerade Uva Mora', g:'ncv', az:true},
-  {id:'ffc', n:'Frugos Fresh Citrus (Naranja)', g:'ncv', az:true, nar:true},
-  {id:'fffp',n:'Frugos Fresh Fruit Punch', g:'ncv', az:true, punch:true},
-  {id:'ffm', n:'Frugos Fresh Manzana', g:'ncv', az:true},
-  {id:'asar',n:'San Luis Arándano', g:'ncv', az:true},
-  {id:'aslim',n:'San Luis sabor Limón', g:'ncv', az:true},
-  {id:'fury',n:'FURY (energizante)', g:'ener', az:true},
-  {id:'sllima',n:'San Luis Lima', g:'msl', lab:'Carbonatadas sin azúcar'}
-];
-const GROUP_ORDER = ['iko','ikma','ccma','cco','turb','transp','jar','sa','acgs','pung','asg','acg','ftp','pcm','ncv','msl','ener'];
-const OPTLABEL = {iko:'Carbonatadas con azúcar',ikma:'Carbonatadas con azúcar',ccma:'Carbonatadas con azúcar',cco:'Carbonatadas con azúcar',jar:'Jarabe',
-  sa:'Carbonatadas sin azúcar',pung:'Pungentes',turb:'Carbonatadas con azúcar',transp:'Carbonatadas con azúcar',asg:'Aguas',acg:'Aguas',acgs:'Carbonatadas sin azúcar',
-  ftp:'No carbonatados',pcm:'No carbonatados',ncv:'No carbonatados',msl:'Micro sensibles',ener:'Energizante'};
+// ===== Los datos se editan en datos.js (no en este archivo) =====
+const ERRORES = [];
+const GROUPS = GRUPOS;
+const _filas = MATRIZ.trim().split('\n').map(l=>l.trim().split(/\s+/)).filter(r=>r.length>1);
+const COLS = _filas[0].slice(1);
+const M = {};
+const CODIGOS = ['NA','AT','3P','5P','5PP','5PF'];
+_filas.slice(1).forEach(r=>{
+  const g=r[0], vals=r.slice(1);
+  if (vals.length!==COLS.length) ERRORES.push('Matriz: la fila "'+g+'" tiene '+vals.length+' valores y deberían ser '+COLS.length+'.');
+  vals.forEach((v,i)=>{ if(!CODIGOS.includes(v)) ERRORES.push('Matriz: valor "'+v+'" no reconocido en fila "'+g+'", columna "'+(COLS[i]||'?')+'".'); });
+  M[g]=vals.join(' ');
+});
+COLS.forEach(c=>{ if(!GRUPOS[c]) ERRORES.push('Matriz: la columna "'+c+'" no está en la lista de GRUPOS.'); if(!M[c]) ERRORES.push('Matriz: falta la fila del grupo "'+c+'".'); });
+const _ids = new Set();
+const P = PRODUCTOS.map(p=>{
+  if (_ids.has(p.id)) ERRORES.push('Productos: el id "'+p.id+'" está repetido.'); _ids.add(p.id);
+  if (!M[p.grupo] || !COLS.includes(p.grupo)) ERRORES.push('Productos: "'+p.nombre+'" tiene el grupo "'+p.grupo+'", que no existe en la matriz.');
+  if (!/^#[0-9a-fA-F]{6}$/.test(p.color||'')) ERRORES.push('Productos: el color de "'+p.nombre+'" debe tener formato #RRGGBB.');
+  return {id:p.id, n:p.nombre, g:p.grupo, lab:p.seccion, az:!!p.azucar, s:p.sabor, nar:p.especial==='naranja', punch:p.especial==='punch'};
+});
+const COLORS = Object.fromEntries(PRODUCTOS.map(p=>[p.id, /^#[0-9a-fA-F]{6}$/.test(p.color||'')?p.color:'#888888']));
+const TEXTC = Object.fromEntries(PRODUCTOS.filter(p=>p.texto).map(p=>[p.id,p.texto]));
 const DESC = {
   NA:'No aplica limpieza ni sanitización', AT:'Enjuague con agua tratada',
   '3P':'Limpieza y sanitización 3 pasos', '5P':'Limpieza y sanitización 5 pasos',
   '5PP':'Limpieza y sanitización 5 pasos para producto pungente', '5PF':'Limpieza y sanitización 5 pasos FURY'
 };
 const LABEL = {'5PP':'5P Pungente'};
+document.getElementById('docinfo').textContent = 'Matriz '+DOCUMENTO.codigo+' · Ed. '+DOCUMENTO.edicion+' · '+DOCUMENTO.fecha;
+if (ERRORES.length){ const e=document.getElementById('errores'); e.innerHTML='<b>Revisar datos.js:</b><br>'+ERRORES.join('<br>'); e.style.display='block'; }
 const byId = id => P.find(p=>p.id===id);
 
 const de = document.getElementById('de'), a = document.getElementById('a');
 function fill(sel, ph){
-  let html = '<option value="">'+ph+'</option>', cur = null;
-  const labOf = p => p.lab || OPTLABEL[p.g];
-  const byGroup = GROUP_ORDER.flatMap(g=>P.filter(p=>p.g===g));
-  const labels = [...new Set(byGroup.map(labOf))];
-  const sorted = labels.flatMap(l=>byGroup.filter(p=>labOf(p)===l));
-  sorted.forEach(p=>{
-    const lab = labOf(p);
-    if (lab !== cur){ if(cur) html+='</optgroup>'; html+='<optgroup label="'+lab+'">'; cur = lab; }
-    html += '<option value="'+p.id+'">'+p.n+'</option>';
+  let html = '<option value="">'+ph+'</option>';
+  const secciones = [...new Set(P.map(p=>p.lab))];
+  secciones.forEach(sec=>{
+    html += '<optgroup label="'+sec+'">';
+    P.filter(p=>p.lab===sec).forEach(p=>{ html += '<option value="'+p.id+'">'+p.n+'</option>'; });
+    html += '</optgroup>';
   });
-  sel.innerHTML = html + '</optgroup>';
+  sel.innerHTML = html;
 }
 fill(de,'Selecciona el producto anterior…');
 fill(a,'Selecciona el producto siguiente…');
@@ -219,24 +180,15 @@ function resolve(f, t){
   if (f.g === 'asg' && t.g !== 'asg') {
     notes.push(['info','En las líneas 4 y 12, después de agua sin gas, considera también el tiempo de parada de línea carbonatada (procedimiento PE-PUC-CDS-MFA-CC-LS-P-002).']);
   }
-  if (f.g === 'msl' || t.g === 'msl') {
-    notes.push(['info','San Luis Lima se considera producto micro sensible según el MMI (indicación de Producción).']);
-  }
+  [f, t].filter((p,i,arr)=>arr.findIndex(x=>x.id===p.id)===i).forEach(p=>{
+    if (NOTAS_PRODUCTO[p.id]) notes.push(['info', NOTAS_PRODUCTO[p.id]]);
+  });
   if (f.g === 'ener' || t.g === 'ener') {
     notes.push(['crit','FURY: la línea debe detenerse cada 48 horas tras el inicio de la producción para realizar CIP 5PF.']);
   }
   return {code, why, notes};
 }
 
-const COLORS = {
-  iko:'#FFD200', ikma:'#F5C400', ccma:'#E4002B', cco:'#F40009', jar:'#B0102A',
-  iksa:'#8A8D91', ccsa:'#111111', spsa:'#00A94F', fasa:'#E06A00', crush:'#F7941D',
-  fki:'#D6001C', fmv:'#7AC143', fuva:'#6B2C91', fna:'#FF8200', sch:'#F5D300', gin:'#3E9B3A',
-  slsg:'#0072CE', bene:'#5BC2E7', slcg:'#003DA5', acgs:'#00A3AD',
-  ftp:'#E2384D', pcm:'#F28500', pmf:'#E31937', plim:'#B5D334', puv:'#5B2A86',
-  ffc:'#FF9E1B', fffp:'#C21F4A', ffm:'#8B5A2B', aslim:'#D4E157', asar:'#E85A9C', slman:'#F2B27A', slmar:'#F9A825', fury:'#1B1B1B', sllima:'#7CB342'
-};
-const TEXTC = {iko:'#0B2A8C', ikma:'#0B2A8C', fury:'#C9A227'};
 function ink(id){
   if (TEXTC[id]) return TEXTC[id];
   const h = COLORS[id].slice(1), r=parseInt(h.substr(0,2),16), g=parseInt(h.substr(2,2),16), b=parseInt(h.substr(4,2),16);
