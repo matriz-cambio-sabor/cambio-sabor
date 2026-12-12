@@ -98,26 +98,27 @@ const GROUPS = {
   sa:'Productos libres de azúcar', pung:'Productos pungentes', turb:'No pungentes con apariencia turbia',
   transp:'No pungentes con apariencia transparente', asg:'Aguas sin gas', acg:'Aguas con gas', acgs:'Aguas con gas saborizadas',
   ftp:'Frugos Fresh Tropical Punch', pcm:'Powerade Citrus Maracuyá', ener:'Producto carbonatado energizante',
-  ncv:'No carbonatados (Powerade, Frugos Fresh, San Luis saborizada)', jar:'Jarabe post-mix reformulado'
+  ncv:'No carbonatados (Powerade, Frugos Fresh, San Luis saborizada)', jar:'Jarabe post-mix reformulado', msl:'Micro sensible (MMI)'
 };
-const COLS = ['iko','ikma','ccma','cco','sa','pung','turb','transp','asg','acg','acgs','ftp','pcm','ener','ncv','jar'];
+const COLS = ['iko','ikma','ccma','cco','sa','pung','turb','transp','asg','acg','acgs','ftp','pcm','ener','ncv','jar','msl'];
 const M = {
- iko:   'NA AT 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P',
- ikma:  'AT NA 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P',
- ccma:  '3P AT NA AT 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P AT',
- cco:   'AT AT AT NA 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P AT',
- jar:   'AT AT AT NA 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P NA',
- sa:    '3P 3P 3P 3P 3P AT 3P 3P 5P 5P 3P 5P 5P 5PF 5P 3P',
- pung:  '5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP',
- turb:  '3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P',
- transp:'3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P',
- ftp:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P NA 5P 5PF 5P 5P',
- pcm:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P NA 5PF 5P 5P',
- ener:  '5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PF 5PP 5PP',
- asg:   'AT AT AT AT AT AT AT AT AT AT AT 5P 5P 5PF 5P AT',
- acg:   'AT AT AT AT AT AT AT AT AT NA AT AT AT 5PF AT AT',
- acgs:  '3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P',
- ncv:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5PF 5P 3P'
+ iko:   'NA AT 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
+ ikma:  'AT NA 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
+ ccma:  '3P AT NA AT 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P AT 5P',
+ cco:   'AT AT AT NA 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P AT 5P',
+ jar:   'AT AT AT NA 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P NA 5P',
+ sa:    '3P 3P 3P 3P 3P AT 3P 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
+ pung:  '5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP',
+ turb:  '3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
+ transp:'3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
+ ftp:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P NA 5P 5PF 5P 5P 5P',
+ pcm:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P NA 5PF 5P 5P 5P',
+ ener:  '5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PP 5PF 5PP 5PP 5PP',
+ asg:   'AT AT AT AT AT AT AT AT AT AT AT 5P 5P 5PF 5P AT 5P',
+ acg:   'AT AT AT AT AT AT AT AT AT NA AT AT AT 5PF AT AT 5P',
+ acgs:  '3P 3P 3P 3P 3P AT AT 3P 5P 5P 3P 5P 5P 5PF 5P 3P 5P',
+ ncv:   '5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5P 5PF 5P 3P 5P',
+ msl:   '3P 3P 3P 3P 3P AT 3P 3P 5P 5P 5P 5P 5P 5PF 5P 3P 5P'
 };
 // Productos individuales: g = grupo de la matriz, s = sabor (para la regla sin azúcar → jarabeado), az = contiene azúcar
 const P = [
@@ -149,12 +150,13 @@ const P = [
   {id:'ffm', n:'Frugos Fresh Manzana', g:'ncv', az:true},
   {id:'asar',n:'San Luis Arándano', g:'ncv', az:true},
   {id:'aslim',n:'San Luis sabor Limón', g:'ncv', az:true},
-  {id:'fury',n:'FURY (energizante)', g:'ener', az:true}
+  {id:'fury',n:'FURY (energizante)', g:'ener', az:true},
+  {id:'sllima',n:'San Luis Lima', g:'msl', az:true}
 ];
-const GROUP_ORDER = ['iko','ikma','ccma','cco','turb','transp','jar','sa','acgs','pung','asg','acg','ftp','pcm','ncv','ener'];
+const GROUP_ORDER = ['iko','ikma','ccma','cco','turb','transp','jar','sa','acgs','pung','asg','acg','ftp','pcm','ncv','msl','ener'];
 const OPTLABEL = {iko:'Carbonatadas con azúcar',ikma:'Carbonatadas con azúcar',ccma:'Carbonatadas con azúcar',cco:'Carbonatadas con azúcar',jar:'Jarabe',
   sa:'Carbonatadas sin azúcar',pung:'Pungentes',turb:'Carbonatadas con azúcar',transp:'Carbonatadas con azúcar',asg:'Aguas',acg:'Aguas',acgs:'Carbonatadas sin azúcar',
-  ftp:'No carbonatados',pcm:'No carbonatados',ncv:'No carbonatados',ener:'Energizante'};
+  ftp:'No carbonatados',pcm:'No carbonatados',ncv:'No carbonatados',msl:'Micro sensibles',ener:'Energizante'};
 const DESC = {
   NA:'No aplica limpieza ni sanitización', AT:'Enjuague con agua tratada',
   '3P':'Limpieza y sanitización 3 pasos', '5P':'Limpieza y sanitización 5 pasos',
@@ -217,6 +219,9 @@ function resolve(f, t){
   if (f.g === 'asg' && t.g !== 'asg') {
     notes.push(['info','En las líneas 4 y 12, después de agua sin gas, considera también el tiempo de parada de línea carbonatada (procedimiento PE-PUC-CDS-MFA-CC-LS-P-002).']);
   }
+  if (f.g === 'msl' || t.g === 'msl') {
+    notes.push(['info','San Luis Lima se considera producto micro sensible según el MMI (indicación de Producción).']);
+  }
   if (f.g === 'ener' || t.g === 'ener') {
     notes.push(['crit','FURY: la línea debe detenerse cada 48 horas tras el inicio de la producción para realizar CIP 5PF.']);
   }
@@ -229,7 +234,7 @@ const COLORS = {
   fki:'#D6001C', fmv:'#7AC143', fuva:'#6B2C91', fna:'#FF8200', sch:'#F5D300', gin:'#3E9B3A',
   slsg:'#0072CE', bene:'#5BC2E7', slcg:'#003DA5', acgs:'#00A3AD',
   ftp:'#E2384D', pcm:'#F28500', pmf:'#E31937', plim:'#B5D334', puv:'#5B2A86',
-  ffc:'#FF9E1B', fffp:'#C21F4A', ffm:'#8B5A2B', aslim:'#D4E157', asar:'#E85A9C', slman:'#F2B27A', slmar:'#F9A825', fury:'#1B1B1B'
+  ffc:'#FF9E1B', fffp:'#C21F4A', ffm:'#8B5A2B', aslim:'#D4E157', asar:'#E85A9C', slman:'#F2B27A', slmar:'#F9A825', fury:'#1B1B1B', sllima:'#7CB342'
 };
 const TEXTC = {iko:'#0B2A8C', ikma:'#0B2A8C', fury:'#C9A227'};
 function ink(id){
