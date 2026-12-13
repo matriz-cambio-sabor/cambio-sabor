@@ -110,7 +110,7 @@ const PRODUCTOS = [
   { id:'crush', nombre:'Crush Naranja', grupo:'sa', seccion:'Carbonatadas sin azúcar', color:'#F7941D', azucar:false, sabor:'crush' },
   { id:'slman', nombre:'San Luis Manzana', grupo:'acgs', seccion:'Carbonatadas sin azúcar', color:'#F2B27A', azucar:false },
   { id:'slmar', nombre:'San Luis Maracuyá', grupo:'acgs', seccion:'Carbonatadas sin azúcar', color:'#F9A825', azucar:false },
-  { id:'sllima', nombre:'San Luis Lima', grupo:'msl', seccion:'Carbonatadas sin azúcar', color:'#7CB342', azucar:false },
+  { id:'sllima', nombre:'San Luis Lima', grupo:'acgs', seccion:'Carbonatadas sin azúcar', color:'#7CB342', azucar:false },
   { id:'fki', nombre:'Fanta Kola Inglesa', grupo:'pung', seccion:'Pungentes', color:'#D6001C', azucar:true },
   { id:'fmv', nombre:'Fanta Manzana Verde', grupo:'pung', seccion:'Pungentes', color:'#7AC143', azucar:true },
   { id:'fuva', nombre:'Fanta Uva', grupo:'pung', seccion:'Pungentes', color:'#6B2C91', azucar:true },
@@ -134,5 +134,4 @@ const PRODUCTOS = [
 //    Mensaje que aparece cuando el producto sale o entra a línea.
 //    Formato:  id del producto: 'texto de la nota',
 const NOTAS_PRODUCTO = {
-  sllima: 'San Luis Lima se considera producto micro sensible según el MMI (indicación de Producción).',
 };
